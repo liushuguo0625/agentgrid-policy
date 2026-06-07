@@ -16,30 +16,70 @@
       -webkit-font-smoothing: antialiased;
     }
     .container { max-width: 800px; margin: 0 auto; padding: 0 24px; }
+
+    /* ===== Header ===== */
     header {
       background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
       color: #fff;
-      padding: 60px 0 48px;
+      padding: 48px 0 36px;
       text-align: center;
     }
-    header h1 { font-size: 2rem; font-weight: 700; letter-spacing: 1px; }
-    header p { margin-top: 12px; font-size: 0.95rem; opacity: 0.75; }
+    header h1 { font-size: 1.9rem; font-weight: 700; letter-spacing: 0.5px; }
+    header .updated { margin-top: 10px; font-size: 0.9rem; opacity: 0.7; }
     header .badge {
       display: inline-block;
-      margin-top: 16px;
-      padding: 6px 18px;
-      font-size: 0.8rem;
+      margin-top: 14px;
+      padding: 5px 16px;
+      font-size: 0.78rem;
       background: rgba(255,255,255,0.12);
       border-radius: 20px;
       color: rgba(255,255,255,0.85);
     }
-    main { padding: 48px 0 80px; }
+
+    /* ===== Language Toggle ===== */
+    .lang-toggle-wrap {
+      padding: 20px 0 0;
+      text-align: center;
+    }
+    .lang-toggle {
+      display: inline-flex;
+      background: rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-toggle button {
+      border: none;
+      background: transparent;
+      color: rgba(255,255,255,0.55);
+      padding: 8px 22px;
+      border-radius: 22px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s;
+      font-family: inherit;
+    }
+    .lang-toggle button.active {
+      background: #fff;
+      color: #1a1a2e;
+    }
+    .lang-toggle button:not(.active):hover {
+      color: rgba(255,255,255,0.85);
+    }
+
+    /* ===== Main ===== */
+    main { padding: 40px 0 72px; }
     .content {
       background: #fff;
       border-radius: 12px;
       padding: 48px 56px;
       box-shadow: 0 1px 3px rgba(0,0,0,0.06);
     }
+    .lang-en, .lang-zh { display: none; }
+    .lang-en.active, .lang-zh.active { display: block; }
+
+    /* ===== Typography ===== */
     .content h2 {
       font-size: 1.35rem;
       font-weight: 700;
@@ -86,11 +126,6 @@
       background: #e8ecf2;
       margin: 36px 0;
     }
-    .contact-table td:first-child {
-      font-weight: 600;
-      color: #1a1a2e;
-      width: 140px;
-    }
     .content a {
       color: #2563eb;
       text-decoration: none;
@@ -98,14 +133,11 @@
       transition: border-color 0.2s;
     }
     .content a:hover { border-bottom-color: #2563eb; }
-    footer {
-      text-align: center;
-      padding: 32px 24px 48px;
-      font-size: 0.85rem;
-      color: #888;
+    .contact-table td:first-child {
+      font-weight: 600;
+      color: #1a1a2e;
+      width: 140px;
     }
-    footer a { color: #666; text-decoration: none; }
-    footer a:hover { color: #2563eb; }
     .back-top {
       display: inline-flex;
       align-items: center;
@@ -125,9 +157,19 @@
       color: #1a1a2e;
       border-color: #c8ceda;
     }
+
+    /* ===== Footer ===== */
+    footer {
+      text-align: center;
+      padding: 32px 24px 48px;
+      font-size: 0.85rem;
+      color: #888;
+    }
+
+    /* ===== Responsive ===== */
     @media (max-width: 640px) {
-      header { padding: 40px 0 32px; }
-      header h1 { font-size: 1.5rem; }
+      header { padding: 36px 0 28px; }
+      header h1 { font-size: 1.4rem; }
       .content { padding: 28px 20px; border-radius: 8px; }
       .content h2 { font-size: 1.2rem; margin-top: 32px; }
       .content table, .content thead, .content tbody, .content th, .content td, .content tr { display: block; }
@@ -146,6 +188,7 @@
         font-weight: 600;
         color: #1a1a2e;
         content: attr(data-label);
+        white-space: nowrap;
       }
       .content tr {
         border: 1px solid #e2e6ed;
@@ -163,266 +206,564 @@
 </head>
 <body>
 
+  <!-- ===== HEADER ===== -->
   <header>
     <div class="container">
-      <h1>Privacy Policy</h1>
-      <p>Last Updated: June 7, 2026</p>
-      <span class="badge">Black Chubby &middot; Microsoft Store Apps</span>
+      <h1 id="page-title">Privacy Policy</h1>
+      <p class="updated" id="page-updated">Last Updated: June 7, 2026</p>
+      <span class="badge">Black Chubby</span>
+
+      <div class="lang-toggle-wrap">
+        <div class="lang-toggle">
+          <button id="btn-en" class="active" onclick="switchLang('en')">English</button>
+          <button id="btn-zh" onclick="switchLang('zh')">中文</button>
+        </div>
+      </div>
     </div>
   </header>
 
+  <!-- ===== MAIN ===== -->
   <main>
     <div class="container">
       <div class="content">
 
-        <p>Welcome to our applications (referred to as "the App" or "we"). We are committed to protecting your privacy and personal data. This Privacy Policy explains how we collect, use, store, and disclose your information when you use our applications.</p>
-        <p>Please read this policy carefully. If you have any questions, please contact us.</p>
+        <!-- ===== ENGLISH ===== -->
+        <div id="content-en" class="lang-en active">
 
-        <hr>
+          <p>Welcome to our applications (referred to as "the App" or "we"). We are committed to protecting your privacy and personal data. This Privacy Policy explains how we collect, use, store, and disclose your information when you use our applications.</p>
+          <p>Please read this policy carefully. If you have any questions, please contact us.</p>
 
-        <h2>1. Scope of Application</h2>
-        <p>This Privacy Policy applies to all applications published by us on the Microsoft Store, including but not limited to:</p>
-        <ul>
-          <li>Utility applications</li>
-          <li>Productivity applications</li>
-          <li>Entertainment and media applications</li>
-          <li>Game applications</li>
-          <li>Educational applications</li>
-          <li>Lifestyle applications</li>
-        </ul>
-        <p>Different applications may collect different types of data. Please refer to the <em>Data Collection Notice</em> within each specific application for details. <strong>If an application has a separate privacy policy, that policy shall prevail.</strong></p>
+          <hr>
 
-        <hr>
+          <h2>1. Scope of Application</h2>
+          <p>This Privacy Policy applies to all applications published by us on the Microsoft Store, including but not limited to:</p>
+          <ul>
+            <li>Utility applications</li>
+            <li>Productivity applications</li>
+            <li>Entertainment and media applications</li>
+            <li>Game applications</li>
+            <li>Educational applications</li>
+            <li>Lifestyle applications</li>
+          </ul>
+          <p>Different applications may collect different types of data. Please refer to the <em>Data Collection Notice</em> within each specific application for details. <strong>If an application has a separate privacy policy, that policy shall prevail.</strong></p>
 
-        <h2>2. Information We Collect</h2>
+          <hr>
 
-        <h3>2.1 Information You Provide Voluntarily</h3>
-        <ul>
-          <li><strong>Account Information</strong>: such as username and email address provided during registration</li>
-          <li><strong>User Content</strong>: content you create, upload, or process while using the application</li>
-          <li><strong>Feedback and Support</strong>: bug reports, feedback, or technical support requests you submit</li>
-          <li><strong>Purchase Information</strong>: transaction data for in-app purchases processed through the Microsoft Store (payment processing is handled by Microsoft; we do not store your full payment card information)</li>
-        </ul>
+          <h2>2. Information We Collect</h2>
 
-        <h3>2.2 Automatically Collected Information</h3>
-        <ul>
-          <li><strong>Device Information</strong>: device model, operating system version, device identifiers</li>
-          <li><strong>Usage Data</strong>: frequency of use, feature interactions, crash logs, performance data</li>
-          <li><strong>Diagnostic Information</strong>: error logs, startup time, memory usage</li>
-        </ul>
+          <h3>2.1 Information You Provide Voluntarily</h3>
+          <ul>
+            <li><strong>Account Information</strong>: such as username and email address provided during registration</li>
+            <li><strong>User Content</strong>: content you create, upload, or process while using the application</li>
+            <li><strong>Feedback and Support</strong>: bug reports, feedback, or technical support requests you submit</li>
+            <li><strong>Purchase Information</strong>: transaction data for in-app purchases processed through the Microsoft Store (payment processing is handled by Microsoft; we do not store your full payment card information)</li>
+          </ul>
 
-        <h3>2.3 Information Collected by Third-Party Services</h3>
-        <p>If the application integrates third-party services (such as advertising, analytics, or social login), those third parties may collect and process your data in accordance with their own privacy policies.</p>
-        <p><strong>We encourage you to review the privacy policies of relevant third parties to understand their data practices.</strong></p>
+          <h3>2.2 Automatically Collected Information</h3>
+          <ul>
+            <li><strong>Device Information</strong>: device model, operating system version, device identifiers</li>
+            <li><strong>Usage Data</strong>: frequency of use, feature interactions, crash logs, performance data</li>
+            <li><strong>Diagnostic Information</strong>: error logs, startup time, memory usage</li>
+          </ul>
 
-        <hr>
+          <h3>2.3 Information Collected by Third-Party Services</h3>
+          <p>If the application integrates third-party services (such as advertising, analytics, or social login), those third parties may collect and process your data in accordance with their own privacy policies.</p>
+          <p><strong>We encourage you to review the privacy policies of relevant third parties to understand their data practices.</strong></p>
 
-        <h2>3. How We Use Your Information</h2>
-        <table>
-          <thead>
-            <tr>
-              <th>Purpose</th>
-              <th>Description</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td data-label="Purpose">Service Delivery &amp; Operations</td>
-              <td data-label="Description">Running, maintaining, and improving application functionality</td>
-            </tr>
-            <tr>
-              <td data-label="Purpose">Customer Support</td>
-              <td data-label="Description">Responding to your inquiries and resolving issues</td>
-            </tr>
-            <tr>
-              <td data-label="Purpose">Personalization</td>
-              <td data-label="Description">Providing personalized content and recommendations</td>
-            </tr>
-            <tr>
-              <td data-label="Purpose">Analytics &amp; Improvement</td>
-              <td data-label="Description">Analyzing usage trends to optimize performance and user experience</td>
-            </tr>
-            <tr>
-              <td data-label="Purpose">Security &amp; Compliance</td>
-              <td data-label="Description">Detecting and preventing fraud, abuse, and fulfilling legal obligations</td>
-            </tr>
-            <tr>
-              <td data-label="Purpose">Advertising</td>
-              <td data-label="Description">Delivering relevant advertisements (where applicable and with your consent)</td>
-            </tr>
-            <tr>
-              <td data-label="Purpose">Transaction Processing</td>
-              <td data-label="Description">Processing in-app purchases and subscriptions via the Microsoft Store</td>
-            </tr>
-          </tbody>
-        </table>
+          <hr>
 
-        <hr>
+          <h2>3. How We Use Your Information</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Purpose</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Purpose">Service Delivery &amp; Operations</td>
+                <td data-label="Description">Running, maintaining, and improving application functionality</td>
+              </tr>
+              <tr>
+                <td data-label="Purpose">Customer Support</td>
+                <td data-label="Description">Responding to your inquiries and resolving issues</td>
+              </tr>
+              <tr>
+                <td data-label="Purpose">Personalization</td>
+                <td data-label="Description">Providing personalized content and recommendations</td>
+              </tr>
+              <tr>
+                <td data-label="Purpose">Analytics &amp; Improvement</td>
+                <td data-label="Description">Analyzing usage trends to optimize performance and user experience</td>
+              </tr>
+              <tr>
+                <td data-label="Purpose">Security &amp; Compliance</td>
+                <td data-label="Description">Detecting and preventing fraud, abuse, and fulfilling legal obligations</td>
+              </tr>
+              <tr>
+                <td data-label="Purpose">Advertising</td>
+                <td data-label="Description">Delivering relevant advertisements (where applicable and with your consent)</td>
+              </tr>
+              <tr>
+                <td data-label="Purpose">Transaction Processing</td>
+                <td data-label="Description">Processing in-app purchases and subscriptions via the Microsoft Store</td>
+              </tr>
+            </tbody>
+          </table>
 
-        <h2>4. Data Storage &amp; Security</h2>
+          <hr>
 
-        <h3>4.1 Where We Store Data</h3>
-        <p>Your data may be stored on our secure servers, which may be located outside your country of residence. We take reasonable steps to ensure that your data receives an equivalent level of protection in the jurisdiction where it is processed.</p>
+          <h2>4. Data Storage &amp; Security</h2>
 
-        <h3>4.2 Security Measures</h3>
-        <ul>
-          <li>Encrypted data transmission (SSL/TLS)</li>
-          <li>Encrypted data storage</li>
-          <li>Access controls and permission management</li>
-          <li>Regular security audits</li>
-        </ul>
-        <p><strong>Please note that no method of electronic transmission or storage is completely secure. We cannot guarantee absolute security.</strong></p>
+          <h3>4.1 Where We Store Data</h3>
+          <p>Your data may be stored on our secure servers, which may be located outside your country of residence. We take reasonable steps to ensure that your data receives an equivalent level of protection in the jurisdiction where it is processed.</p>
 
-        <h3>4.3 Data Retention</h3>
-        <ul>
-          <li><strong>Account Information</strong>: for the duration of your account</li>
-          <li><strong>Usage Data and Logs</strong>: no longer than 24 months</li>
-          <li><strong>Crash and Diagnostic Data</strong>: no longer than 12 months</li>
-          <li><strong>Support Request Records</strong>: 12 months after the last communication</li>
-        </ul>
+          <h3>4.2 Security Measures</h3>
+          <ul>
+            <li>Encrypted data transmission (SSL/TLS)</li>
+            <li>Encrypted data storage</li>
+            <li>Access controls and permission management</li>
+            <li>Regular security audits</li>
+          </ul>
+          <p><strong>Please note that no method of electronic transmission or storage is completely secure. We cannot guarantee absolute security.</strong></p>
 
-        <hr>
+          <h3>4.3 Data Retention</h3>
+          <ul>
+            <li><strong>Account Information</strong>: for the duration of your account</li>
+            <li><strong>Usage Data and Logs</strong>: no longer than 24 months</li>
+            <li><strong>Crash and Diagnostic Data</strong>: no longer than 12 months</li>
+            <li><strong>Support Request Records</strong>: 12 months after the last communication</li>
+          </ul>
 
-        <h2>5. Information Disclosure &amp; Sharing</h2>
+          <hr>
 
-        <h3>5.1 When We May Disclose Your Information</h3>
-        <ul>
-          <li><strong>With Your Consent</strong>: after obtaining your explicit consent</li>
-          <li><strong>Service Providers</strong>: trusted third parties who provide services on our behalf, bound by contractual obligations not to use your data for other purposes</li>
-          <li><strong>Legal Requirements</strong>: as required by law, regulation, legal process, or governmental request</li>
-          <li><strong>Protection of Rights</strong>: to protect our legitimate rights, prevent fraud, or address security threats</li>
-          <li><strong>Business Transfer</strong>: in the event of a merger, acquisition, or asset sale</li>
-        </ul>
+          <h2>5. Information Disclosure &amp; Sharing</h2>
 
-        <h3>5.2 What We Do NOT Do</h3>
-        <ul>
-          <li><strong>We Do Not Sell Personal Data</strong>: we will not sell your personal information to third parties</li>
-          <li><strong>We Do Not Use Data for Unrelated Purposes</strong>: we will not use your data for purposes unrelated to those described in this policy</li>
-        </ul>
+          <h3>5.1 When We May Disclose Your Information</h3>
+          <ul>
+            <li><strong>With Your Consent</strong>: after obtaining your explicit consent</li>
+            <li><strong>Service Providers</strong>: trusted third parties who provide services on our behalf, bound by contractual obligations not to use your data for other purposes</li>
+            <li><strong>Legal Requirements</strong>: as required by law, regulation, legal process, or governmental request</li>
+            <li><strong>Protection of Rights</strong>: to protect our legitimate rights, prevent fraud, or address security threats</li>
+            <li><strong>Business Transfer</strong>: in the event of a merger, acquisition, or asset sale</li>
+          </ul>
 
-        <hr>
+          <h3>5.2 What We Do NOT Do</h3>
+          <ul>
+            <li><strong>We Do Not Sell Personal Data</strong>: we will not sell your personal information to third parties</li>
+            <li><strong>We Do Not Use Data for Unrelated Purposes</strong>: we will not use your data for purposes unrelated to those described in this policy</li>
+          </ul>
 
-        <h2>6. Your Rights</h2>
-        <p>Under applicable data protection laws (including the GDPR and CCPA), you have the following rights:</p>
-        <table>
-          <thead>
-            <tr>
-              <th>Right</th>
-              <th>Description</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td data-label="Right">Right to Be Informed</td>
-              <td data-label="Description">Know what personal data we collect and how we process it</td>
-            </tr>
-            <tr>
-              <td data-label="Right">Right of Access</td>
-              <td data-label="Description">Request a copy of the personal data we hold about you</td>
-            </tr>
-            <tr>
-              <td data-label="Right">Right to Rectification</td>
-              <td data-label="Description">Request correction of inaccurate personal data</td>
-            </tr>
-            <tr>
-              <td data-label="Right">Right to Erasure</td>
-              <td data-label="Description">Request deletion of your personal data (where permitted by law)</td>
-            </tr>
-            <tr>
-              <td data-label="Right">Right to Restrict Processing</td>
-              <td data-label="Description">Request restriction of processing of your personal data</td>
-            </tr>
-            <tr>
-              <td data-label="Right">Right to Data Portability</td>
-              <td data-label="Description">Receive your data in a structured, commonly used format</td>
-            </tr>
-            <tr>
-              <td data-label="Right">Right to Object</td>
-              <td data-label="Description">Object to processing based on legitimate interests</td>
-            </tr>
-            <tr>
-              <td data-label="Right">Right to Withdraw Consent</td>
-              <td data-label="Description">Withdraw previously given consent (does not affect the lawfulness of prior processing)</td>
-            </tr>
-          </tbody>
-        </table>
+          <hr>
 
-        <h3>Exercising Your Rights</h3>
-        <p><strong>Email</strong>: <a href="mailto:6395447@qq.com">6395447@qq.com</a><br>
-        <strong>Response Time</strong>: We will respond within 30 days of receiving your request.</p>
-        <p>We may need to verify your identity before processing your request.</p>
+          <h2>6. Your Rights</h2>
+          <p>Under applicable data protection laws (including the GDPR and CCPA), you have the following rights:</p>
+          <table>
+            <thead>
+              <tr>
+                <th>Right</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Right">Right to Be Informed</td>
+                <td data-label="Description">Know what personal data we collect and how we process it</td>
+              </tr>
+              <tr>
+                <td data-label="Right">Right of Access</td>
+                <td data-label="Description">Request a copy of the personal data we hold about you</td>
+              </tr>
+              <tr>
+                <td data-label="Right">Right to Rectification</td>
+                <td data-label="Description">Request correction of inaccurate personal data</td>
+              </tr>
+              <tr>
+                <td data-label="Right">Right to Erasure</td>
+                <td data-label="Description">Request deletion of your personal data (where permitted by law)</td>
+              </tr>
+              <tr>
+                <td data-label="Right">Right to Restrict Processing</td>
+                <td data-label="Description">Request restriction of processing of your personal data</td>
+              </tr>
+              <tr>
+                <td data-label="Right">Right to Data Portability</td>
+                <td data-label="Description">Receive your data in a structured, commonly used format</td>
+              </tr>
+              <tr>
+                <td data-label="Right">Right to Object</td>
+                <td data-label="Description">Object to processing based on legitimate interests</td>
+              </tr>
+              <tr>
+                <td data-label="Right">Right to Withdraw Consent</td>
+                <td data-label="Description">Withdraw previously given consent (does not affect the lawfulness of prior processing)</td>
+              </tr>
+            </tbody>
+          </table>
 
-        <hr>
+          <h3>Exercising Your Rights</h3>
+          <p><strong>Email</strong>: <a href="mailto:6395447@qq.com">6395447@qq.com</a><br>
+          <strong>Response Time</strong>: We will respond within 30 days of receiving your request.</p>
+          <p>We may need to verify your identity before processing your request.</p>
 
-        <h2>7. Children's Privacy</h2>
-        <ul>
-          <li>We do not knowingly collect personal information from children under 13 (or the equivalent minimum age in the applicable jurisdiction)</li>
-          <li>If we discover that we have inadvertently collected a child's personal information, we will promptly delete it</li>
-          <li>If an application is designed for children, we will clearly indicate this in the app description and store listing, and strictly comply with applicable laws (including COPPA in the U.S. and GDPR-K in the EU)</li>
-          <li>If you are a parent or guardian and believe we have collected your child's information, please contact us immediately</li>
-        </ul>
+          <hr>
 
-        <hr>
+          <h2>7. Children's Privacy</h2>
+          <ul>
+            <li>We do not knowingly collect personal information from children under 13 (or the equivalent minimum age in the applicable jurisdiction)</li>
+            <li>If we discover that we have inadvertently collected a child's personal information, we will promptly delete it</li>
+            <li>If an application is designed for children, we will clearly indicate this in the app description and store listing, and strictly comply with applicable laws (including COPPA in the U.S. and GDPR-K in the EU)</li>
+            <li>If you are a parent or guardian and believe we have collected your child's information, please contact us immediately</li>
+          </ul>
 
-        <h2>8. International Data Transfers</h2>
-        <p>If you are located outside of China, your information may be transferred to and processed in China or other countries. We will take appropriate safeguards (including Standard Contractual Clauses) to protect your data and ensure that recipients provide a level of data protection equivalent to that in your jurisdiction.</p>
+          <hr>
 
-        <hr>
+          <h2>8. International Data Transfers</h2>
+          <p>If you are located outside of China, your information may be transferred to and processed in China or other countries. We will take appropriate safeguards (including Standard Contractual Clauses) to protect your data and ensure that recipients provide a level of data protection equivalent to that in your jurisdiction.</p>
 
-        <h2>9. Changes to This Policy</h2>
-        <ul>
-          <li><strong>Material Changes</strong>: we will notify you via in-app notice or email (where applicable) in advance</li>
-          <li><strong>Minor Changes</strong>: we may update the policy text without direct notice; we encourage you to review this page periodically</li>
-        </ul>
-        <p>Your continued use of the application after any changes constitutes acceptance of the revised policy.</p>
+          <hr>
 
-        <hr>
+          <h2>9. Changes to This Policy</h2>
+          <ul>
+            <li><strong>Material Changes</strong>: we will notify you via in-app notice or email (where applicable) in advance</li>
+            <li><strong>Minor Changes</strong>: we may update the policy text without direct notice; we encourage you to review this page periodically</li>
+          </ul>
+          <p>Your continued use of the application after any changes constitutes acceptance of the revised policy.</p>
 
-        <h2>10. Microsoft Store Requirements</h2>
-        <ol>
-          <li><strong>Microsoft Account</strong>: when you sign in with your Microsoft account, Microsoft's privacy policy also applies to Microsoft account-related data processing</li>
-          <li><strong>Store Certification</strong>: this Privacy Policy complies with the Microsoft Store App Developer Agreement</li>
-          <li><strong>App Permissions</strong>: the app will only access device features (such as camera, microphone, location, photo library) with your authorization via the system permission dialog</li>
-          <li><strong>In-App Purchases</strong>: all payment transactions are processed through the Microsoft Store's payment system; we do not collect your payment card information</li>
-        </ol>
-        <hr>
+          <hr>
 
-        <h2>11. Contact Us</h2>
-        <table class="contact-table">
-          <tbody>
-            <tr>
-              <td>Email</td>
-              <td><a href="mailto:6395447@qq.com">6395447@qq.com</a></td>
-            </tr>
-            <tr>
-              <td>Mailing Address</td>
-              <td>Not Applicable</td>
-            </tr>
-            <tr>
-              <td>Data Protection Officer</td>
-              <td>Not Applicable</td>
-            </tr>
-          </tbody>
-        </table>
-        <p>We take your privacy concerns seriously and will respond within a reasonable timeframe.</p>
+          <h2>10. Microsoft Store Requirements</h2>
+          <ol>
+            <li><strong>Microsoft Account</strong>: when you sign in with your Microsoft account, Microsoft's privacy policy also applies to Microsoft account-related data processing</li>
+            <li><strong>Store Certification</strong>: this Privacy Policy complies with the Microsoft Store App Developer Agreement</li>
+            <li><strong>App Permissions</strong>: the app will only access device features (such as camera, microphone, location, photo library) with your authorization via the system permission dialog</li>
+            <li><strong>In-App Purchases</strong>: all payment transactions are processed through the Microsoft Store's payment system; we do not collect your payment card information</li>
+          </ol>
 
-        <hr>
+          <hr>
 
-        <p style="text-align:center; color:#666;"><em>&copy; 2026 Black Chubby. All rights reserved.</em></p>
+          <h2>11. Contact Us</h2>
+          <table class="contact-table">
+            <tbody>
+              <tr>
+                <td>Email</td>
+                <td><a href="mailto:6395447@qq.com">6395447@qq.com</a></td>
+              </tr>
+              <tr>
+                <td>Mailing Address</td>
+                <td>Not Applicable</td>
+              </tr>
+              <tr>
+                <td>Data Protection Officer</td>
+                <td>Not Applicable</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>We take your privacy concerns seriously and will respond within a reasonable timeframe.</p>
 
-        <div style="text-align:center;">
-          <a href="#" class="back-top">&uarr; Back to Top</a>
+          <hr>
+
+          <p style="text-align:center; color:#666;"><em>&copy; 2026 Black Chubby. All rights reserved.</em></p>
+
+          <div style="text-align:center;">
+            <a href="#" class="back-top">&uarr; Back to Top</a>
+          </div>
+
+        </div>
+
+        <!-- ===== CHINESE ===== -->
+        <div id="content-zh" class="lang-zh">
+
+          <p>欢迎使用我们的应用程序（以下简称"本应用"或"我们"）。我们致力于保护您的隐私和个人数据。本隐私政策说明了我们在您使用本应用时如何收集、使用、存储和披露您的信息。</p>
+          <p>请仔细阅读本政策。如果您对本政策有任何疑问，请联系我们。</p>
+
+          <hr>
+
+          <h2>一、适用范围</h2>
+          <p>本隐私政策适用于我们在微软商店（Microsoft Store）发布的所有应用程序，包括但不限于：</p>
+          <ul>
+            <li>工具类应用</li>
+            <li>生产力类应用</li>
+            <li>娱乐与媒体类应用</li>
+            <li>游戏类应用</li>
+            <li>教育与学习类应用</li>
+            <li>生活辅助类应用</li>
+          </ul>
+          <p>不同的应用可能收集不同类型的数据，具体以各应用内的《数据收集说明》为准。<strong>如某款应用有单独的隐私政策，则以该应用内展示的政策为准。</strong></p>
+
+          <hr>
+
+          <h2>二、我们收集的信息</h2>
+
+          <h3>2.1 您主动提供的信息</h3>
+          <ul>
+            <li><strong>账户信息</strong>：如您注册账户时提供的用户名、电子邮件地址</li>
+            <li><strong>用户内容</strong>：您在使用应用过程中创建、上传或处理的内容</li>
+            <li><strong>反馈与支持</strong>：您向我们提交的问题报告、意见反馈或技术支持请求</li>
+            <li><strong>购买信息</strong>：通过微软商店进行的应用内购买交易信息（支付处理由微软商店完成，我们不会存储您的完整支付卡信息）</li>
+          </ul>
+
+          <h3>2.2 自动收集的信息</h3>
+          <ul>
+            <li><strong>设备信息</strong>：设备型号、操作系统版本、设备标识符</li>
+            <li><strong>使用数据</strong>：应用使用频率、功能使用情况、崩溃日志、性能数据</li>
+            <li><strong>诊断信息</strong>：错误日志、启动时间、内存使用情况</li>
+          </ul>
+
+          <h3>2.3 第三方服务收集的信息</h3>
+          <p>如果本应用集成了第三方服务（如广告、分析、社交登录等），该等第三方服务可能按照其自身的隐私政策收集和处理您的数据。</p>
+          <p><strong>我们建议您查阅相关第三方的隐私政策以了解其数据实践。</strong></p>
+
+          <hr>
+
+          <h2>三、我们如何使用信息</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>目的</th>
+                <th>说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="目的">提供服务与运营</td>
+                <td data-label="说明">运行、维护和改进应用功能</td>
+              </tr>
+              <tr>
+                <td data-label="目的">客户支持</td>
+                <td data-label="说明">回复您的询问、处理问题与投诉</td>
+              </tr>
+              <tr>
+                <td data-label="目的">个性化体验</td>
+                <td data-label="说明">根据您的使用习惯提供个性化内容和推荐</td>
+              </tr>
+              <tr>
+                <td data-label="目的">分析与改进</td>
+                <td data-label="说明">分析使用趋势以优化应用性能和用户体验</td>
+              </tr>
+              <tr>
+                <td data-label="目的">安全与合规</td>
+                <td data-label="说明">检测和防止欺诈、滥用行为，履行法律义务</td>
+              </tr>
+              <tr>
+                <td data-label="目的">广告投放</td>
+                <td data-label="说明">提供相关性更高的广告（如适用，且仅在您同意的情况下）</td>
+              </tr>
+              <tr>
+                <td data-label="目的">交易处理</td>
+                <td data-label="说明">处理应用内购买和订阅（通过微软商店机制）</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <hr>
+
+          <h2>四、数据存储与安全</h2>
+
+          <h3>4.1 数据存储位置</h3>
+          <p>您的数据可能存储在我们的安全服务器上，可能位于您所在国家/地区以外。我们将采取合理措施确保您的数据在处理国获得同等级别的保护。</p>
+
+          <h3>4.2 数据安全措施</h3>
+          <ul>
+            <li>传输加密（SSL/TLS）</li>
+            <li>存储加密</li>
+            <li>访问控制与权限管理</li>
+            <li>定期安全审计</li>
+          </ul>
+          <p><strong>但请注意，没有任何互联网传输或电子存储方法是完全安全的。我们无法保证绝对的安全性。</strong></p>
+
+          <h3>4.3 数据保留期限</h3>
+          <ul>
+            <li><strong>账户信息</strong>：账户存续期间</li>
+            <li><strong>使用数据与日志</strong>：不超过 24 个月</li>
+            <li><strong>崩溃与诊断数据</strong>：不超过 12 个月</li>
+            <li><strong>支持请求记录</strong>：最后一次沟通后 12 个月</li>
+          </ul>
+
+          <hr>
+
+          <h2>五、信息披露与共享</h2>
+
+          <h3>5.1 我们可能披露您信息的情形</h3>
+          <ul>
+            <li><strong>经您同意</strong>：在获得您明确同意后</li>
+            <li><strong>服务提供商</strong>：为我们提供服务的可信第三方（如云服务商、分析服务商），这些提供商受合同约束，不得将您的数据用于其他目的</li>
+            <li><strong>法律要求</strong>：依据法律、法规、法律程序或政府要求</li>
+            <li><strong>权利保护</strong>：为保护我们的合法权益、防止欺诈或安全威胁</li>
+            <li><strong>业务转让</strong>：在公司合并、收购或资产出售情况下</li>
+          </ul>
+
+          <h3>5.2 我们不做什么</h3>
+          <ul>
+            <li><strong>不出售个人数据</strong>：我们不会将您的个人信息出售给第三方</li>
+            <li><strong>不用于无关目的</strong>：我们不会将您的数据用于与本政策所述目的无关的用途</li>
+          </ul>
+
+          <hr>
+
+          <h2>六、您的权利</h2>
+          <p>根据适用的数据保护法律（包括 GDPR、CCPA 等），您享有以下权利：</p>
+          <table>
+            <thead>
+              <tr>
+                <th>权利</th>
+                <th>说明</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="权利">知情权</td>
+                <td data-label="说明">了解我们收集和处理哪些个人数据</td>
+              </tr>
+              <tr>
+                <td data-label="权利">访问权</td>
+                <td data-label="说明">请求获取我们持有的关于您的个人数据副本</td>
+              </tr>
+              <tr>
+                <td data-label="权利">更正权</td>
+                <td data-label="说明">请求更正不准确的个人数据</td>
+              </tr>
+              <tr>
+                <td data-label="权利">删除权</td>
+                <td data-label="说明">请求删除您的个人数据（在适用法律允许的情况下）</td>
+              </tr>
+              <tr>
+                <td data-label="权利">限制处理权</td>
+                <td data-label="说明">请求限制对您个人数据的处理</td>
+              </tr>
+              <tr>
+                <td data-label="权利">数据可携权</td>
+                <td data-label="说明">请求以结构化、常用格式获取您的数据</td>
+              </tr>
+              <tr>
+                <td data-label="权利">反对权</td>
+                <td data-label="说明">反对基于合法利益的数据处理</td>
+              </tr>
+              <tr>
+                <td data-label="权利">撤回同意</td>
+                <td data-label="说明">撤回您之前给予的同意（不影响撤回前的合法性）</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h3>行使您的权利</h3>
+          <p><strong>电子邮件</strong>：<a href="mailto:6395447@qq.com">6395447@qq.com</a><br>
+          <strong>响应时间</strong>：我们将在收到请求后 30 天内回复。</p>
+          <p>我们可能需要验证您的身份后方能处理请求。</p>
+
+          <hr>
+
+          <h2>七、儿童隐私</h2>
+          <ul>
+            <li>我们不会在明知的情况下收集 13 周岁（或所在国家/地区的同等年龄）以下儿童的个人信息</li>
+            <li>如果我们发现无意中收集了儿童的个人信息，我们将立即采取措施删除该等信息</li>
+            <li>如果我们的应用面向儿童设计，我们将在应用描述和商店页面中明确说明，并严格遵守相关法律（包括美国的 COPPA 和欧盟的 GDPR-K）要求</li>
+            <li>家长或监护人如认为我们收集了其子女的信息，请立即联系我们</li>
+          </ul>
+
+          <hr>
+
+          <h2>八、国际数据传输</h2>
+          <p>如果您位于中国境外，您的信息可能会被传输到并在中国或其他国家/地区进行处理。我们将采取适当的保障措施（包括标准合同条款）来保护您的数据，确保其接收方提供与您所在司法管辖区同等级别的数据保护。</p>
+
+          <hr>
+
+          <h2>九、本政策的变更</h2>
+          <ul>
+            <li><strong>重大变更</strong>：我们将通过应用内通知或电子邮件（如适用）提前通知您</li>
+            <li><strong>细微变更</strong>：我们可能仅更新政策文本而不另行通知，建议您定期查看</li>
+          </ul>
+          <p>如您在政策更新后继续使用本应用，即表示您同意修订后的政策。</p>
+
+          <hr>
+
+          <h2>十、微软商店特别说明</h2>
+          <ol>
+            <li><strong>微软账户</strong>：您通过微软账户登录时，微软的隐私政策亦适用于微软账户相关的数据处理</li>
+            <li><strong>商店认证</strong>：本隐私政策符合微软商店应用程序开发人员协议的要求</li>
+            <li><strong>应用权限</strong>：本应用仅在获得您授权（通过系统权限对话框）的情况下访问设备功能（如相机、麦克风、位置、相册等）</li>
+            <li><strong>应用内购买</strong>：所有支付交易通过微软商店的支付系统处理，我们不会收集您的支付卡信息</li>
+          </ol>
+
+          <hr>
+
+          <h2>十一、联系我们</h2>
+          <table class="contact-table">
+            <tbody>
+              <tr>
+                <td>电子邮件</td>
+                <td><a href="mailto:6395447@qq.com">6395447@qq.com</a></td>
+              </tr>
+              <tr>
+                <td>邮寄地址</td>
+                <td>不适用</td>
+              </tr>
+              <tr>
+                <td>数据保护官</td>
+                <td>不适用</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>我们将认真对待您的隐私问题，并在合理时间内予以回复。</p>
+
+          <hr>
+
+          <p style="text-align:center; color:#666;"><em>&copy; 2026 小黑胖胖。保留所有权利。</em></p>
+
+          <div style="text-align:center;">
+            <a href="#" class="back-top">&uarr; 返回顶部</a>
+          </div>
+
         </div>
 
       </div>
     </div>
   </main>
 
+  <!-- ===== FOOTER ===== -->
   <footer>
     <div class="container">
-      <p>&copy; 2026 Black Chubby. All rights reserved.</p>
+      <p id="footer-copy">&copy; 2026 Black Chubby. All rights reserved.</p>
     </div>
   </footer>
+
+  <!-- ===== SCRIPT ===== -->
+  <script>
+    function switchLang(lang) {
+      document.querySelectorAll('.lang-en, .lang-zh').forEach(function(el) {
+        el.classList.remove('active');
+      });
+      document.getElementById('content-' + lang).classList.add('active');
+
+      document.querySelectorAll('.lang-toggle button').forEach(function(btn) {
+        btn.classList.remove('active');
+      });
+      document.getElementById('btn-' + lang).classList.add('active');
+
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+
+      if (lang === 'zh') {
+        document.getElementById('page-title').textContent = '隐私政策';
+        document.getElementById('page-updated').textContent = '最后更新日期：2026 年 6 月 7 日';
+        document.getElementById('footer-copy').innerHTML = '&copy; 2026 小黑胖胖。保留所有权利。';
+      } else {
+        document.getElementById('page-title').textContent = 'Privacy Policy';
+        document.getElementById('page-updated').textContent = 'Last Updated: June 7, 2026';
+        document.getElementById('footer-copy').innerHTML = '&copy; 2026 Black Chubby. All rights reserved.';
+      }
+
+      window.location.hash = lang;
+    }
+
+    // On load, check URL hash
+    (function() {
+      var lang = window.location.hash.replace('#', '');
+      if (lang === 'zh') {
+        switchLang('zh');
+      }
+    })();
+  </script>
 
 </body>
 </html>
